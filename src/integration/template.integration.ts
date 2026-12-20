@@ -124,9 +124,11 @@ test("auth refresh rotation, replay revocation and public DTO", async () => {
     "createdAt",
     "email",
     "id",
+    "permissions",
     "roleId",
     "updatedAt",
   ]);
+  assert.deepEqual(field(user, "permissions"), []);
   const rotated = await request(app.getHttpServer())
     .post("/api/auth/refresh")
     .send({ refreshToken });
@@ -320,7 +322,11 @@ test("role and permission changes preserve public DTO and audit records", async 
     .send({ permissionIds: [permissionId] });
   assert.equal(assigned.status, 200);
   assert.deepEqual(field(field(assigned.body, "data"), "permissions"), [
-    { id: permissionId, name: permissionName },
+    {
+      id: permissionId,
+      name: permissionName,
+      permission: { id: permissionId, name: permissionName },
+    },
   ]);
   assert.equal(
     await prisma.activityLog.count({
