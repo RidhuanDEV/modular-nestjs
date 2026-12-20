@@ -32,6 +32,13 @@ export class AuthUserResponseDto {
   updatedAt!: string;
 }
 
+export class CurrentUserResponseDto extends AuthUserResponseDto {
+  // @feature:rbac:start
+  /** Live grants for showing or hiding UI. Every endpoint still checks access. */
+  permissions!: string[];
+  // @feature:rbac:end
+}
+
 export class AuthResponseDto {
   token!: string;
   /** Omitted when REFRESH_TOKEN_TRANSPORT=cookie (sent as an httpOnly cookie). */

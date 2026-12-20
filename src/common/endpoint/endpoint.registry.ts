@@ -15,6 +15,7 @@ import {
 import {
   AuthResponseDto,
   AuthUserResponseDto,
+  CurrentUserResponseDto,
 } from "../../modules/auth/dto/auth.dto";
 // @feature:auth:end
 // @feature:rbac:start
@@ -518,7 +519,7 @@ const responseTypes: Partial<
   "auth.register": { type: AuthUserResponseDto },
   "auth.login": { type: AuthResponseDto },
   "auth.refresh": { type: AuthResponseDto },
-  "auth.me": { type: AuthUserResponseDto },
+  "auth.me": { type: CurrentUserResponseDto },
   "user.list": { type: UserResponseDto, list: true },
   "user.get": { type: UserResponseDto },
   "user.create": { type: UserResponseDto },
